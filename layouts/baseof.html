@@ -13,8 +13,10 @@
 <body>
 <header class="site">
   <div class="wrap">
+    <div class="brandbox">
     {{ if .IsHome }}<h1 class="brand"><a href="{{ "/" | relURL }}">OSMR</a></h1>{{ else }}<a class="brand" href="{{ "/" | relURL }}">OSMR</a>{{ end }}
     <span class="tagline">{{ site.Params.tagline }}</span>
+    </div>
     <form class="search" role="search" action="{{ "/search/" | relURL }}" method="get">
       <input type="search" name="q" placeholder="Search" aria-label="Search reviews" autocomplete="off">
     </form>

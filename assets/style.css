@@ -4,10 +4,22 @@ body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 "Courier New",C
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 header.site{border-bottom:4px solid var(--accent);margin-bottom:2rem}
-header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;padding-top:1.5rem;padding-bottom:1rem}
-h1.brand{margin:0;display:inline}.brand,.brand a{font-size:1.6rem;font-style:italic;font-weight:bold;color:var(--fg)}
-.tagline{color:var(--dim);font-size:.85rem;font-style:italic;flex:1}
-nav a{margin-left:1rem;font:600 .8rem/1 system-ui,sans-serif;text-transform:uppercase}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+h1.brand{margin:0;display:block}.brand,.brand a{line-height:1.2;font-size:1.6rem;font-style:italic;font-weight:bold;color:var(--fg)}
+.tagline{color:var(--dim);font-size:.85rem;line-height:1.2;font-style:italic;flex:1;min-width:0}
+header.site nav{display:flex;align-items:center;gap:1rem}
+nav a{font:600 .8rem/1 system-ui,sans-serif;text-transform:uppercase}
+form.search{margin:0;display:flex}
+form.search input{width:9rem;height:2rem;padding:0 .6rem;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:3px;font:.8rem/1 "Courier New",Courier,monospace}
+form.search input:focus{outline:none;border-color:var(--link)}
+form.search input::placeholder{color:var(--dim)}
+#pagefind,#pagefind .pagefind-ui{--pagefind-ui-scale:.9;--pagefind-ui-primary:var(--link);--pagefind-ui-text:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--line);--pagefind-ui-tag:var(--line);--pagefind-ui-font:"Courier New",Courier,monospace}
+#pagefind .pagefind-ui__result-link{font-style:italic}
+#pagefind input{color:var(--fg);font-family:inherit}
+#pagefind input::placeholder{color:var(--dim);opacity:1}
+#pagefind mark{background:none;color:var(--accent)}
+#pagefind .pagefind-ui__search-clear{border:0;background:none;color:var(--dim);font-family:inherit;font-size:.8rem}
+noscript.nojs{color:var(--dim)}
 .review{padding:1.5rem 0;border-bottom:1px solid var(--line)}
 .review h1,.review h2{margin:0;font-style:italic;font-weight:normal;line-height:1.25}
 .review h2{font-size:1.5rem}.review h1{font-size:2rem;color:var(--link)}
@@ -20,4 +32,4 @@ nav a{margin-left:1rem;font:600 .8rem/1 system-ui,sans-serif;text-transform:uppe
 .pager{display:flex;justify-content:space-between;padding:1.5rem 0;font:.9rem system-ui,sans-serif}
 .site-foot{color:var(--dim);font-size:.8rem;padding-top:2rem;padding-bottom:2rem}
 .body a{overflow-wrap:anywhere}
-@media(max-width:600px){body{font-size:16px}.review h1{font-size:1.6rem}.tag-index{columns:1}}
+@media(max-width:600px){.tagline{display:none}header.site .wrap{justify-content:space-between}form.search{order:3;flex:1 0 100%}form.search input{width:100%}body{font-size:16px}.review h1{font-size:1.6rem}.tag-index{columns:1}}

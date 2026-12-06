@@ -1,7 +1,7 @@
 {{ define "main" }}
-<article class="review single">
-  <h1>{{ .Title }}</h1>
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+<article class="review single" data-pagefind-body>
+  <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+  <p class="meta" data-pagefind-ignore><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
   <div class="body">{{ .Content }}</div>
   {{ partial "tags.html" . }}
 </article>

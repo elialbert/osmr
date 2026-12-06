@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1 class="page-title">Search</h1>
+<link rel="stylesheet" href="{{ "/pagefind/pagefind-ui.css" | relURL }}">
+<div id="pagefind"></div>
+<noscript class="nojs">Search needs JavaScript.</noscript>
+<script src="{{ "/pagefind/pagefind-ui.js" | relURL }}"></script>
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+  var ui = new PagefindUI({ element: "#pagefind", showImages: false, resetStyles: false, autofocus: true });
+  var q = new URLSearchParams(location.search).get("q");
+  if (q) {
+    var box = document.querySelector("#pagefind input");
+    box.value = q;
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+});
+</script>
+{{ end }}

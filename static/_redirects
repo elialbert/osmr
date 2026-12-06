@@ -14,10 +14,7 @@
 /search/label/song /tags/song/ 301
 /search/label/tv /tags/tv/ 301
 /search/label/video%20game /tags/video-game/ 301
-/search/label/* /tags/ 302
 /feeds/posts/default /index.xml 301
-/feeds/posts/default/* /index.xml 301
-/feeds/* /index.xml 301
 /atom.xml /index.xml 301
 /rss.xml /index.xml 301
 /2026/11/project-1983.html /posts/project-1983/ 301
@@ -788,3 +785,5 @@
 /2020/07/lara-croft-tomb-raider-2001.html /posts/lara-croft-tomb-raider-2001/ 301
 /2020/07/cocktail-1988.html /posts/cocktail-1988-2/ 301
 /2020/07/one-sentence-media-reviews.html /posts/one-sentence-media-reviews/ 301
+/search/label/* /tags/ 302
+/feeds/* /index.xml 301

@@ -1,0 +1,5 @@
+{{ define "canonical" }}{{ with (.Paginate (where site.RegularPages "Type" "posts")) }}<link rel="canonical" href="{{ .URL | absURL }}">{{ end }}{{ end }}
+{{ define "main" }}
+{{ range (.Paginate (where site.RegularPages "Type" "posts")).Pages }}{{ partial "review.html" . }}{{ end }}
+{{ partial "pager.html" . }}
+{{ end }}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ if .IsPage }}{{ .Plain | truncate 160 }}{{ else }}{{ site.Params.tagline }}{{ end }}">
+{{ block "canonical" . }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
+{{ $css := resources.Get "style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    {{ if .IsHome }}<h1 class="brand"><a href="{{ "/" | relURL }}">OSMR</a></h1>{{ else }}<a class="brand" href="{{ "/" | relURL }}">OSMR</a>{{ end }}
+    <span class="tagline">{{ site.Params.tagline }}</span>
+    <nav><a href="{{ "/tags/" | relURL }}">Tags</a> <a href="{{ "/index.xml" | relURL }}">RSS</a></nav>
+  </div>
+</header>
+<main class="wrap">
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="wrap site-foot">OSMR · {{ site.Params.tagline }}</footer>
+</body>
+</html>

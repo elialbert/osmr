@@ -1,0 +1,23 @@
+:root{--bg:#1a1a1a;--fg:#e8e8e8;--dim:#9a9a9a;--link:#4dd8ff;--accent:#ff7452;--line:#333}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 "Courier New",Courier,monospace}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+header.site{border-bottom:4px solid var(--accent);margin-bottom:2rem}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;padding-top:1.5rem;padding-bottom:1rem}
+h1.brand{margin:0;display:inline}.brand,.brand a{font-size:1.6rem;font-style:italic;font-weight:bold;color:var(--fg)}
+.tagline{color:var(--dim);font-size:.85rem;font-style:italic;flex:1}
+nav a{margin-left:1rem;font:600 .8rem/1 system-ui,sans-serif;text-transform:uppercase}
+.review{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.review h1,.review h2{margin:0;font-style:italic;font-weight:normal;line-height:1.25}
+.review h2{font-size:1.5rem}.review h1{font-size:2rem;color:var(--link)}
+.meta{margin:.4rem 0;color:var(--dim);font:.85rem system-ui,sans-serif}
+.body p{margin:.6rem 0}
+.tags{margin:.4rem 0 0;font:.8rem system-ui,sans-serif;text-transform:uppercase}
+.tags a{margin-right:.8rem}
+.page-title{font-style:italic;font-weight:normal}.page-title small{color:var(--dim)}
+.tag-index{list-style:none;padding:0;columns:2}.tag-index li{break-inside:avoid}.tag-index span{color:var(--dim)}
+.pager{display:flex;justify-content:space-between;padding:1.5rem 0;font:.9rem system-ui,sans-serif}
+.site-foot{color:var(--dim);font-size:.8rem;padding-top:2rem;padding-bottom:2rem}
+.body a{overflow-wrap:anywhere}
+@media(max-width:600px){body{font-size:16px}.review h1{font-size:1.6rem}.tag-index{columns:1}}

@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1 class="page-title">Tags</h1>
+<ul class="tag-index">
+{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>{{ end }}
+</ul>
+{{ end }}

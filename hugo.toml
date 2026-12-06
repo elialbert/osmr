@@ -1,0 +1,23 @@
+baseURL = "https://www.osmr.org/"
+locale = "en-us"
+title = "OSMR"
+disableKinds = ["section"]
+enableRobotsTXT = true
+titleCaseStyle = "none"
+
+[services.rss]
+  limit = 50
+
+[params]
+  tagline = "One Sentence Media Reviews"
+
+[pagination]
+  pagerSize = 25
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["html", "rss"]
+  term = ["html", "rss"]
+  taxonomy = ["html"]

@@ -1,6 +1,6 @@
 # OSMR — One Sentence Media Reviews
 
-Static [Hugo](https://gohugo.io) site (custom theme in `layouts/` + `assets/style.css`, no JS) migrated from Blogger (www.osmr.org).
+Static [Hugo](https://gohugo.io) site (custom theme in `layouts/` + `assets/style.css`; the only JS is the [Pagefind](https://pagefind.app) search on `/search/`) migrated from Blogger (www.osmr.org).
 
 **Hugo version: extended v0.171.1** (`HUGO_VERSION=0.171.1` — set this env var in Cloudflare Pages).
 
@@ -17,13 +17,17 @@ Stdlib-only. Pages through `/feeds/posts/default?alt=json`, regenerates `content
 
 ## Build / preview
 
-    hugo --minify          # output in public/
-    hugo server            # http://localhost:1313
+    scripts/build.sh       # hugo --minify, then npx -y pagefind --site public  (needs Node/npx)
+    hugo server            # http://localhost:1313 (no search index; run build.sh and serve public/ to test search)
 
-## Deploy to Cloudflare Pages
+Search is [Pagefind](https://pagefind.app): static and client-side, no server. `build.sh` indexes review title, text and tags (only pages carrying `data-pagefind-body`, i.e. single reviews) into `public/pagefind/`. The header box submits to `/search/?q=…`, which renders the Pagefind UI. `public/pagefind/` is generated, so never commit it.
 
-- Build command: `hugo --minify`
-- Build output directory: `public`
-- Environment variable: `HUGO_VERSION=0.171.1`
+## Deploy (Cloudflare Workers static assets)
 
-Old Blogger URLs (`/YYYY/MM/slug.html`) are emitted as HTML meta-refresh redirect pages to `/posts/slug/`. Blogger label URLs (`/search/label/x`) redirect to `/tags/x/` via the generated `static/_redirects` (Cloudflare Pages format).
+`wrangler.jsonc` serves `public/` as static assets. Deploy with:
+
+    scripts/build.sh && npx wrangler deploy
+
+If deploying through Cloudflare's Git integration instead, set the build command to `scripts/build.sh` (Hugo extended v0.171.1 on PATH or `HUGO_VERSION=0.171.1`, Node available), with output directory `public`.
+
+Old Blogger URLs (`/YYYY/MM/slug.html`) are emitted as HTML meta-refresh redirect pages to `/posts/slug/`. Blogger label URLs (`/search/label/x`) redirect to `/tags/x/` via the generated `static/_redirects`.

@@ -15,7 +15,10 @@
   <div class="wrap">
     {{ if .IsHome }}<h1 class="brand"><a href="{{ "/" | relURL }}">OSMR</a></h1>{{ else }}<a class="brand" href="{{ "/" | relURL }}">OSMR</a>{{ end }}
     <span class="tagline">{{ site.Params.tagline }}</span>
-    <nav><a href="{{ "/tags/" | relURL }}">Tags</a> <a href="{{ "/index.xml" | relURL }}">RSS</a></nav>
+    <form class="search" role="search" action="{{ "/search/" | relURL }}" method="get">
+      <input type="search" name="q" placeholder="Search" aria-label="Search reviews" autocomplete="off">
+    </form>
+    <nav><a href="{{ "/tags/" | relURL }}">Tags</a><a href="{{ "/index.xml" | relURL }}">RSS</a></nav>
   </div>
 </header>
 <main class="wrap">

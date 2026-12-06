@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ range (.Paginate (where site.RegularPages "Type" "posts")).Pages }}{{ partial "review.html" . }}{{ end }}
+{{ partial "pager.html" . }}
+{{ end }}

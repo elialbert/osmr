@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1 class="page-title">Tag: {{ .Title }} <small>({{ len .Pages }})</small></h1>
+{{ range (.Paginate .Pages).Pages }}{{ partial "review.html" . }}{{ end }}
+{{ partial "pager.html" . }}
+{{ end }}

@@ -1,0 +1,6 @@
+<article class="review">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+  <div class="body">{{ .Content }}</div>
+  {{ partial "tags.html" . }}
+</article>

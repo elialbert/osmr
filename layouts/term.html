@@ -1,3 +1,4 @@
+{{ define "canonical" }}{{ with (.Paginate .Pages) }}<link rel="canonical" href="{{ .URL | absURL }}">{{ end }}{{ end }}
 {{ define "main" }}
 <h1 class="page-title">Tag: {{ .Title }} <small>({{ len .Pages }})</small></h1>
 {{ range (.Paginate .Pages).Pages }}{{ partial "review.html" . }}{{ end }}

@@ -5,7 +5,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
 header.site{border-bottom:4px solid var(--accent);margin-bottom:2rem}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;padding-top:1.5rem;padding-bottom:1rem}
-.brand{font-size:1.6rem;font-style:italic;font-weight:bold;color:var(--fg)}
+h1.brand{margin:0;display:inline}.brand,.brand a{font-size:1.6rem;font-style:italic;font-weight:bold;color:var(--fg)}
 .tagline{color:var(--dim);font-size:.85rem;font-style:italic;flex:1}
 nav a{margin-left:1rem;font:600 .8rem/1 system-ui,sans-serif;text-transform:uppercase}
 .review{padding:1.5rem 0;border-bottom:1px solid var(--line)}

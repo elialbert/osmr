@@ -6,4 +6,4 @@ aliases: ["/2023/10/blood-meridian-by-cormac-mccarthy.html"]
 slug: "blood-meridian-by-cormac-mccarthy"
 ---
 
-It's harsh, difficult, gorgeous, evoking Melville and Homer; it's discursive, melodious, unique, distressing, 15% too long, utterly unapologetic - I didn't really *like *Blood Meridian, but it's quite obviously a monumental masterpiece.
+It's harsh, difficult, gorgeous, evoking Melville and Homer; it's discursive, melodious, unique, distressing, 15% too long, utterly unapologetic - I didn't really *like* Blood Meridian, but it's quite obviously a monumental masterpiece.

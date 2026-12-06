@@ -6,4 +6,4 @@ aliases: ["/2020/11/drop-dead-gorgeous-1999.html"]
 slug: "drop-dead-gorgeous-1999"
 ---
 
-It wasn't deep, altho it did have some interesting class analysis going on... it was very silly and frequently hilarious, altho it did have some serious and dark moments... most of all it was just *different, *whichis all I can ever really ask*. *
+It wasn't deep, altho it did have some interesting class analysis going on... it was very silly and frequently hilarious, altho it did have some serious and dark moments... most of all it was just *different,* which is all I can ever really ask.

@@ -3,6 +3,10 @@ locale = "en-us"
 title = "OSMR"
 disableKinds = ["section"]
 enableRobotsTXT = true
+titleCaseStyle = "none"
+
+[services.rss]
+  limit = 50
 
 [params]
   tagline = "One Sentence Media Reviews"

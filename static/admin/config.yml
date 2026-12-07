@@ -1,0 +1,50 @@
+# Sveltia CMS for osmr.org: https://osmr.org/admin/
+#
+# Sign-in: "Sign In with GitHub" goes through Netlify's OAuth relay. That relay
+# only answers for a domain registered on a Netlify site, so site_domain points
+# at the old Netlify site from elialbert.com (osmr.org itself returns 404 there).
+# If the button ever stops working, the login screen's "Sign In Using Access
+# Token" option takes a GitHub token with Contents read/write on this repo.
+#
+# Saving a review commits to main. It only goes live if Cloudflare Workers
+# Builds is connected to this repo (see README "Deploy").
+backend:
+  name: github
+  repo: elialbert/osmr
+  branch: main
+  site_domain: eloquent-salamander-efbda9.netlify.app
+
+media_folder: static/uploads
+public_folder: /uploads
+
+collections:
+  - name: reviews
+    label: Reviews
+    label_singular: Review
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{tags}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - {label: Books, field: tags, pattern: book}
+      - {label: Movies, field: tags, pattern: movie}
+      - {label: TV, field: tags, pattern: "tv|TV"}
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        hint: 'Books: "Title by Author". Movies: "Title (Year)". TV: "Show season N".'
+      - {label: Date, name: date, widget: datetime}
+      - label: Tags
+        name: tags
+        widget: list
+        default: [book]
+        hint: "Usual ones: book, movie, tv, album, video game, book series, essay"
+      - label: Review
+        name: body
+        widget: text
+        hint: One sentence.
+      # Kept so editing a migrated Blogger post doesn't drop them.
+      - {label: Slug, name: slug, widget: string, required: false}
+      - {label: Old Blogger URLs, name: aliases, widget: list, required: false}

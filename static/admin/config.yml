@@ -1,10 +1,10 @@
 # Sveltia CMS for osmr.org: https://osmr.org/admin/
 #
-# Sign-in: "Sign In with GitHub" goes through Netlify's OAuth relay. That relay
-# only answers for a domain registered on a Netlify site, so site_domain points
-# at the old Netlify site from elialbert.com (osmr.org itself returns 404 there).
-# If the button ever stops working, the login screen's "Sign In Using Access
-# Token" option takes a GitHub token with Contents read/write on this repo.
+# Sign-in: "Sign In with GitHub" goes through our own authenticator, a
+# Cloudflare Worker running sveltia-cms-auth (~/Projects/sveltia-cms-auth) with
+# a GitHub App installed on this repo and elialbert.github.com. Netlify's relay
+# can't be used: it hands the token back only to pages on its own site.
+# "Sign In Using Access Token" also works as a fallback.
 #
 # Saving a review commits to main. It only goes live if Cloudflare Workers
 # Builds is connected to this repo (see README "Deploy").
@@ -12,7 +12,7 @@ backend:
   name: github
   repo: elialbert/osmr
   branch: main
-  site_domain: eloquent-salamander-efbda9.netlify.app
+  base_url: https://sveltia-cms-auth.elialbert.workers.dev
 
 media_folder: static/uploads
 public_folder: /uploads

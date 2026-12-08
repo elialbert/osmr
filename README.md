@@ -14,7 +14,7 @@ Static [Hugo](https://gohugo.io) site (custom theme in `layouts/` + `assets/styl
 - **Admin:** [osmr.org/admin/](https://osmr.org/admin/) is [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (`static/admin/`). Saving a review commits a new `content/posts/<slug>.md` to `main`. See the comments in `static/admin/config.yml` for how sign-in works.
 - **By hand:** add `content/posts/<slug>.md` with `title`, `date`, `tags` (e.g. `["book"]`) and the sentence as the body, then push.
 
-A push to `main` only goes live once Cloudflare Workers Builds is connected (below). Until then, run the deploy command yourself.
+A push to `main` deploys automatically through Cloudflare Workers Builds (connected 2026-12-07; settings below).
 
 ## Feed
 
